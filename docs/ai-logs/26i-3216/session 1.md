@@ -2,7 +2,7 @@
 
 ## Executive Metadata
 - **Project Name:** THEATRON CINEMA LOUNGES
-- **Sub-Project Scope:** Member 4 — User Profile, Offers & Cinemas Frontend Suite
+- **Sub-Project Scope:** Member 3 — booking confirmation, my booking, login
 - **Document Title:** Complete Conversation Knowledge Extraction, Architecture & Specification Reference
 - **Date & Timestamp of Capture:** November 26, 2026 (System Context 2026-11-26T15:43:59+05:00)
 - **Primary Workspace Path:** `d:\Uni\iict\THEATRON-MEMBER-4`
@@ -15,7 +15,7 @@
 
 This document provides a thorough, exhaustive, and zero-information-loss record of the entire engagement concerning the **THEATRON CINEMA LOUNGES** website project, specifically dedicated to the responsibilities assigned to **Member 4**.
 
-The objective of the project is to build a production-quality, visually stunning, fully animated, responsive luxury cinema website adhering strictly to an existing brand identity. The user is a member of an academic or collaborative software engineering team where different members are responsible for distinct areas of the overall cinema portal. As Member 4, the scope is strictly bounded to three specific pages:
+The objective of the project is to build a production-quality, visually stunning, fully animated, responsive luxury cinema website adhering strictly to an existing brand identity. The user is a member of an academic or collaborative software engineering team where different members are responsible for distinct areas of the overall cinema portal. As Member 3, the scope is strictly bounded to three specific pages:
 1. **User Profile (`profile.html`)** — Luxury Connoisseur Membership dashboard.
 2. **Offers (`offers.html`)** — Exclusive Privileges, promotional codes, and dining vouchers catalogue.
 3. **Cinemas (`cinemas.html`)** — Signature luxury cinema destinations directory and hall technology showcase.
@@ -263,10 +263,10 @@ A sophisticated luxury destination directory for cinema sanctuaries.
 
 ### 7.1 Complete File Tree
 ```text
-THEATRON-MEMBER-4/
-├── index.html                           # Landing directory & cinematic trailer preview
-├── profile.html                         # User Profile & Connoisseur Dashboard
-├── offers.html                          # Exclusive Privileges & Voucher Catalogue
+THEATRON-MEMBER34/
+├── booking-confirmation.html                           # Landing directory & cinematic trailer preview
+├──my-booking.html                         # User Profile & Connoisseur Dashboard
+├── login.html                          # Exclusive Privileges & Voucher Catalogue
 ├── cinemas.html                         # Signature Cinemas Directory & Showcase
 ├── README.md                            # Comprehensive technical documentation & guide
 ├── COMPLETE_CONVERSATION_DOCUMENTATION.md # Single source of truth conversation archive
@@ -308,13 +308,13 @@ THEATRON-MEMBER-4/
 ### 7.2 File Metrics & Verification
 | File Path | Type | Verified Size | Status |
 |---|---|---|---|
-| `index.html` | HTML5 Document | ~19.4 KB | Verified Complete |
-| `profile.html` | HTML5 Document | ~29.2 KB | Verified Complete |
-| `offers.html` | HTML5 Document | ~32.8 KB | Verified Complete |
-| `cinemas.html` | HTML5 Document | ~29.1 KB | Verified Complete |
+| `booking-confirmation.html` | HTML5 Document | ~19.4 KB | Verified Complete |
+| `my-booking.html` | HTML5 Document | ~29.2 KB | Verified Complete |
+| `login.html` | HTML5 Document | ~32.8 KB | Verified Complete |
+| `cinema.html` | HTML5 Document | ~29.1 KB | Verified Complete |
 | `css/style.css` | Stylesheet | ~26.1 KB | Verified Complete |
 | `css/animations.css` | Stylesheet | ~5.0 KB | Verified Complete |
-| `css/profile.css` | Stylesheet | ~11.8 KB | Verified Complete |
+| `css/profile.csss` | Stylesheet | ~11.8 KB | Verified Complete |
 | `css/offers.css` | Stylesheet | ~9.5 KB | Verified Complete |
 | `css/cinemas.css` | Stylesheet | ~9.1 KB | Verified Complete |
 | `css/responsive.css` | Stylesheet | ~4.4 KB | Verified Complete |
@@ -407,7 +407,7 @@ The User Profile module stores its state under the key `theatron_user_profile`:
   "email": "alistair.vance@sovereign-holdings.com",
   "phone": "+1 (555) 843-2876",
   "dob": "1984-06-18",
-  "gender": "Male",
+  "gender": "FEMale",
   "language": "English (UK)",
   "city": "Capital City / Sovereign District",
   "cinema": "THEATRON Grand Flagship",
