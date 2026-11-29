@@ -137,7 +137,7 @@
   <main id="view-cinema" style="position: relative; z-index: 2;">
     <!-- 1. CINEMATIC HERO SECTION -->
     <section class="relative overflow-hidden reveal-on-scroll is-visible" style="padding: 30px 4% 18px;">
-      <div class="max-w-6xl mx-auto rounded-3xl overflow-hidden relative" style="border: 1.5px solid var(--border-gold); box-shadow: 0 30px 75px rgba(0,0,0,0.9), 0 0 50px rgba(158,27,50,0.32);">
+      <div class="max-w-7xl mx-auto rounded-3xl overflow-hidden relative" style="border: 1.5px solid var(--border-gold); box-shadow: 0 30px 75px rgba(0,0,0,0.9), 0 0 50px rgba(158,27,50,0.32);">
         <div class="relative min-h-[410px] p-7 md:p-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style="background: #0d0406;">
           <video id="video-cinema-bg" class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline disablepictureinpicture poster="images/auditorium-hall01.jpg">
           </video>
@@ -162,10 +162,10 @@
     </section>
 
     <!-- PAGES INSIDE PAGE: COMPLETE 5-TAB CINEMA DETAILS NAVIGATION -->
-    <section id="cinemaSubpages" class="max-w-6xl mx-auto px-4 pb-16 space-y-8">
+    <section id="cinemaSubpages" class="max-w-7xl mx-auto px-4 pb-16 space-y-8">
       <div class="p-4 rounded-2xl flex flex-wrap justify-between items-center gap-2.5" style="background: #140407; border: 1.5px solid var(--border-gold);">
         <div class="flex flex-wrap gap-2">
-          <button class="subpage-tab-btn active" onclick="switchSubPage('cinema-subpages', 'cin-sub-repertoire', this)">🎬 01. Repertoire &amp; Hasnain</button>
+          <button class="subpage-tab-btn active" onclick="switchSubPage('cinema-subpages', 'cin-sub-repertoire', this)">🎬 01. Repertoire</button>
           <button class="subpage-tab-btn" onclick="switchSubPage('cinema-subpages', 'cin-sub-seating', this)">🛋️ 02. Auditoriums &amp; Live Seat Map</button>
           <button class="subpage-tab-btn" onclick="switchSubPage('cinema-subpages', 'cin-sub-facilities', this)">✨ 03. Restrooms, Lounge &amp; Facilities</button>
           <button class="subpage-tab-btn" onclick="switchSubPage('cinema-subpages', 'cin-sub-gallery', this)">📸 04. Gallery &amp; Interactive Map</button>
@@ -173,7 +173,7 @@
         </div>
       </div>
 
-      <!-- SUB-PAGE 1: ALL-GENRE REPERTOIRE & HASNAIN SPOTLIGHT -->
+      <!-- SUB-PAGE 1: ALL-GENRE REPERTOIRE -->
       <div id="cin-sub-repertoire" data-subpage-group="cinema-subpages" class="rounded-3xl p-7 md:p-9" style="background: linear-gradient(155deg, #1d060b 0%, #0d0204 100%); border: 1.5px solid var(--border-gold); box-shadow: 0 24px 60px rgba(0,0,0,0.85);">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-6 pb-4" style="border-bottom: 1px solid rgba(212,175,55,0.2);">
           <div>
@@ -186,34 +186,6 @@
             <button class="filter-btn" onclick="filterRepertoire('Love Story', this)">🌹 Love Story</button>
             <button class="filter-btn" onclick="filterRepertoire('Horror', this)">🕯️ Horror</button>
             <button class="filter-btn" onclick="filterRepertoire('Documentary', this)">🌍 Documentary</button>
-          </div>
-        </div>
-
-        <!-- Most Liked Actor — Hasnain Spotlight -->
-        <div class="rounded-2xl p-5 md:p-6 mb-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center tilt-card" style="background: linear-gradient(135deg, rgba(158,27,50,0.28), rgba(14,3,5,0.95)); border: 1px solid var(--gold-primary);">
-          <div class="lg:col-span-4">
-            <div class="rounded-xl overflow-hidden relative h-48" style="background: #0b0204;">
-              <video id="video-hasnain" class="w-full h-full object-cover" autoplay loop muted playsinline disablepictureinpicture poster="images/movie-hasnain.jpg">
-              </video>
-              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[9px] font-extrabold uppercase pointer-events-none" style="background: var(--gold-primary); color: #120406;">★ MOST LIKED ACTOR</span>
-            </div>
-          </div>
-          <div class="lg:col-span-8">
-            <span class="text-xs uppercase tracking-widest font-bold" style="color: var(--gold-light);">AUDIENCE CHOICE • ACTION IMAX HEADLINER</span>
-            <h4 style="font-family: var(--font-display); font-size: 23px; color: #fff; margin: 4px 0 8px;">
-              HASNAIN — <span style="color: var(--gold-primary);">SHADOW STRIKE: VENGEANCE</span>
-            </h4>
-            <p class="text-xs md:text-sm leading-relaxed mb-4" style="color: #e6d7d5;">
-              Voted THEATRON’s #1 Most Liked Actor by over 18,400 Islamabad cinephiles. Experience Hasnain’s high-altitude rooftop stunts and Dolby Atmos action choreography on our 72ft Dual-Laser IMAX screen.
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <button type="button" onclick="openTicketBookingModal('Shadow Strike: Vengeance (Starring Hasnain)', 'Hall 01 • Dual-Laser IMAX')" class="gold-cta-btn" style="padding: 9px 18px; font-size: 12px;">
-                🎟️ Book Hasnain IMAX Premiere
-              </button>
-              <button type="button" onclick="goToFoodForMovie('Shadow Strike: Vengeance')" class="filter-btn">
-                🍿 Order Hasnain Action Food Pairing →
-              </button>
-            </div>
           </div>
         </div>
 

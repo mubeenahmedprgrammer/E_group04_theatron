@@ -4,9 +4,8 @@
 
 const REPERTOIRE_MOVIES = [
   {
-    id: 'mov-hasnain',
+    id: 'mov-action',
     title: 'Shadow Strike: Vengeance',
-    actor: 'Hasnain (Most Liked Actor)',
     genre: 'Action',
     hall: 'Hall 01 • Dual-Laser IMAX',
     duration: '2h 28m • PG-13',
@@ -14,14 +13,13 @@ const REPERTOIRE_MOVIES = [
     times: ['04:30 PM', '07:30 PM', '10:45 PM'],
     recommendedPairings: ['pop-1', 'pop-3', 'snk-1', 'snk-2', 'drk-3'],
     pairingNote: 'High-octane IMAX action pairs best with Wagyu Smash Burgers, Smoky Peri-Peri Popcorn & Midnight Espresso Tonics.',
-    synopsis: 'When an elite covert operative is betrayed in the high peaks of northern Pakistan, Hasnain leads an adrenaline-charged mission across rooftops and mountain passes in native 4K IMAX.',
+    synopsis: 'When an elite covert operative is betrayed in the high peaks of northern Pakistan, an adrenaline-charged mission unfolds across rooftops and mountain passes in native 4K IMAX.',
     img: 'images/movie-hasnain.jpg'
   },
   {
     id: 'mov-karakoram',
     title: 'Eclipse Over Karakoram',
     genre: 'Action',
-    actor: 'Zayd Malik & Sara Khan',
     hall: 'Hall 03 • Dolby Atmos VIP',
     duration: '2h 15m • PG-13',
     rating: '9.2 ★',
@@ -85,7 +83,7 @@ const REPERTOIRE_MOVIES = [
     recommendedPairings: ['snk-2', 'snk-7', 'pop-1', 'drk-1'],
     pairingNote: 'Fast-paced espionage paired with mess-free Crispy Zinger Wraps & Nashville Hot Chicken Burgers.',
     synopsis: 'A diplomatic courier has 90 minutes to cross a locked-down metropolis before midnight.',
-    img: 'images/curation-action.jpg'
+    img: 'images/curation-action.png'
   },
   {
     id: 'mov-margalla',
@@ -452,7 +450,7 @@ const REVIEWS_DATA = [
     hall: 'Hall 01 • IMAX',
     date: '2 days ago',
     helpful: 34,
-    text: 'The Dual-Laser IMAX in Hall 01 is unmatched in Islamabad. Hasnain’s action sequences literally shook the velvet seats, and our Truffle Popcorn arrived warm right before the opening credits without a single distraction.'
+    text: 'The Dual-Laser IMAX in Hall 01 is unmatched in Islamabad. The action sequences literally shook the velvet seats, and our Truffle Popcorn arrived warm right before the opening credits without a single distraction.'
   },
   {
     id: 'rev-2',
@@ -1125,7 +1123,7 @@ function confirmTicketReservation(e) {
 
   closeTicketBookingModal();
   if (addFoodNow) {
-    goToFoodForMovie(movie.replace(' (Starring Hasnain)', ''));
+    goToFoodForMovie(movie);
   } else {
     showToast(`🎟️ Reserved for ${guest}: ${movie} (${showtime} • ${seats})`);
   }
