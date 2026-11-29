@@ -1,47 +1,116 @@
-🎬 Theatron – Cinema Booking Website
+# 🎬 Theatron – Cinema Booking Website
 
-**Theatron** is a modern, multi-page cinema booking website developed to provide users with a convenient and seamless movie-going experience. The platform allows users to explore movies, discover cinemas, check showtimes, select seats, and manage their bookings through an intuitive and visually appealing interface.
+**Your Movie Experience, Simplified.**
 
-This project is developed collaboratively by a team of six members as part of a frontend web development project.
+Theatron is a modern, multi-page cinema booking website designed to provide users with a convenient and seamless movie-going experience.
+
+The platform allows users to explore movies, discover cinemas, check showtimes, select seats, complete ticket bookings, and manage their reservations through an intuitive and visually appealing interface.
+
+Developed collaboratively by a team of six members as part of the **Introduction to Information and Communication Technologies (IICT) – Fall 2026 Project**.
 
 ---
 
-✨ Key Features
+## 📌 Table of Contents
 
-- **Home Page:** Explore featured movies and discover what's trending.
-- **Movies:** Browse available movies and explore movie information.
-- **Movie Details:** View detailed information about individual movies.
-- **Showtimes:** Explore available movie screening schedules.
-- **Seat Selection:** Select preferred seats for a movie.
-- **Checkout:** Proceed through the ticket booking process.
-- **Booking Confirmation:** View booking confirmation details.
-- **My Bookings:** Access previously made bookings.
-- **Login:** Access user accounts.
-- **User Profile:** Manage personal account information.
-- **Offers:** Explore available promotions and discounts.
-- **Cinemas:** Discover available cinema locations.
-- **Cinema Details:** Explore information about individual cinemas.
-- **Food & Snacks:** Browse cinema food and snack options.
-- **Reviews:** Explore movie and cinema reviews.
-- **Help & Contact:** Find assistance and contact information.
-- **Coming Soon:** Discover upcoming movie releases.
-- **About Us:** Learn more about Theatron.
+1. [Project Overview](#-project-overview)
+2. [Key Features](#-key-features)
+3. [Technologies Used](#️-technologies-used)
+4. [Feature Table](#-feature-table)
+5. [Team Members and Contributions](#-team-members-and-contributions)
+6. [Project Structure](#-project-structure)
+7. [Directory Guide](#-directory-guide)
+8. [Getting Started](#-getting-started)
+9. [Team Collaboration](#-team-collaboration)
+10. [Project Objectives](#-project-objectives)
+
+---
+
+## 🎯 Project Overview
+
+Theatron aims to simplify the cinema-going experience by bringing essential movie discovery and ticket booking services together on one platform.
+
+Users can browse movies, explore cinema locations, check available screenings, select their preferred seats, and manage their bookings.
+
+The website consists of **18 interconnected pages**, developed and integrated by six team members, with each member responsible for three pages.
+
+## ✨ Key Features
+
+Theatron provides the following features:
+
+| Page | Description |
+|---|---|
+| Home | Explore featured movies and discover what's trending. |
+| Movies | Browse available movies and explore movie information. |
+| Movie Details | View detailed information about individual movies. |
+| Showtimes | Explore available movie screening schedules. |
+| Seat Selection | Select preferred seats for a movie. |
+| Checkout | Proceed through the ticket booking process. |
+| Booking Confirmation | View booking confirmation details. |
+| My Bookings | Access previously made bookings. |
+| Login | Access user accounts. |
+| User Profile | Manage personal account information. |
+| Offers | Explore available promotions and discounts. |
+| Cinemas | Discover available cinema locations. |
+| Cinema Details | Explore information about individual cinemas. |
+| Food & Snacks | Browse cinema food and snack options. |
+| Reviews | Explore movie and cinema reviews. |
+| Help & Contact | Find assistance and contact information. |
+| Coming Soon | Discover upcoming movie releases. |
+| About Us | Learn more about Theatron. |
 
 ---
 
 ## 🛠️ Technologies Used
 
-- **HTML5** – Website structure and content.
-- **CSS3** – Styling, layouts, and responsive design.
-- **JavaScript** – Interactive functionality and dynamic behavior.
-- **Git** – Version control.
-- **GitHub** – Team collaboration and source code management.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure and content. |
+| CSS3 | Styling, layouts, and responsive design. |
+| JavaScript | Interactive functionality and dynamic behavior. |
+| Git | Version control and tracking changes. |
+| GitHub | Repository hosting and team collaboration. |
+| Antigravity CLI | AI-assisted website development. |
+
+---
+
+## 📊 Feature Table
+
+The following table documents the website's implemented features, their respective categories, the pages where they are available, and the members responsible for their development.
+
+| Feature | Category | Page | Member |
+|---|---|---|---|
+| Dynamic Movie Catalogue | Data & Display | movies.html | Mubeen (26i-3226) |
+| Movie Search and Filters | Data & Display | movies.html | Mubeen (26i-3226) |
+| Login Form Validation | Forms & Input | login.html | Ayesha Noor |
+| Booking Form | Forms & Input | checkout.html | Mahrukh Raza |
+| Saved Tickets | State & Memory | my-bookings.html | Ayesha Noor |
+| Movie Carousel | Interaction | index.html | Mubeen (26i-3226) |
+| Seat Selection | Logic & Calculation | seat-selection.html | Mahrukh Raza |
+| Ticket Price Calculation | Logic & Calculation | checkout.html | Mahrukh Raza |
+| Mobile Navigation | Responsive & Accessible | All Pages | Mubeen (26i-3226) |
+
+*Note: This is an initial feature list. Update it to include all implemented features and verify the responsible member for each feature before submission.*
+
+---
+
+## 👥 Team Members and Contributions
+
+The project is divided among six team members. Each member is responsible for designing, implementing, and testing three pages of the website.
+
+| No. | Team Member | Roll Number | Assigned Pages |
+|---|---|---|---|
+| 1 | Mubeen Ahmed | 26i-3226 | Home, Movies, Movie Details |
+| 2 | Mahrukh Raza | [Roll Number] | Showtimes, Seat Selection, Checkout |
+| 3 | Ayesha Noor | [Roll Number] | Booking Confirmation, My Bookings, Login |
+| 4 | Anas Shahid | [Roll Number] | User Profile, Offers, Cinemas |
+| 5 | Hasnain Usman | [Roll Number] | Cinema Details, Food & Snacks, Reviews |
+| 6 | Sarfaraz Ahmed | [Roll Number] | Help & Contact, Coming Soon, About Us |
 
 ---
 
 ## 📁 Project Structure
 
-The project follows a centralized folder structure to maintain consistency, simplify collaboration, and organize website resources efficiently.
+Theatron follows a centralized folder structure to maintain consistency, simplify collaboration, and organize website resources efficiently.
 
 ```text
 SE-E_Group04_Theatron/
@@ -52,15 +121,21 @@ SE-E_Group04_Theatron/
 ├── pages/
 │   ├── movies.html
 │   ├── movie-details.html
-│   ├── login.html
-│   ├── cinemas.html
-│   ├── profile.html
-│   ├── my-bookings.html
-│   ├── offers.html
-│   ├── booking-confirmation.html
 │   ├── showtimes.html
 │   ├── seat-selection.html
-│   └── checkout.html
+│   ├── checkout.html
+│   ├── booking-confirmation.html
+│   ├── my-bookings.html
+│   ├── login.html
+│   ├── profile.html
+│   ├── offers.html
+│   ├── cinemas.html
+│   ├── cinema-details.html
+│   ├── food-snacks.html
+│   ├── reviews.html
+│   ├── help-contact.html
+│   ├── coming-soon.html
+│   └── about-us.html
 │
 ├── css/
 │   ├── style.css
@@ -77,83 +152,60 @@ SE-E_Group04_Theatron/
 │   ├── posters/
 │   └── other-images/
 │
-├── docs/
-│   ├── Prototype_and_Feedback_Report.pdf
-│   │
-│   ├── prototype-photos/
-│   │   ├── 26i-3226/
-│   │   │   ├── 26i-3226_horizontal.jpg
-│   │   │   └── 26i-3226_vertical.jpg
-│   │   │
-│   │   ├── 26i-3216/
-│   │   │   ├── 26i-3216_horizontal.jpg
-│   │   │   └── 26i-3216_vertical.jpg
-│   │   │
-│   │   └── other-members/
-│   │
-│   ├── feedback-photos/
-│   │   ├── 26i-3226_session1.jpg
-│   │   ├── 26i-3226_session2.jpg
-│   │   ├── 26i-3216_session1.jpg
-│   │   └── 26i-3216_session2.jpg
-│   │
-│   └── ai-logs/
-│       ├── 26i-3226/
-│       │   ├── session-01.md
-│       │   └── session-02.md
-│       │
-│       ├── 26i-3216/
-│       │   ├── session-01.md
-│       │   └── session-02.md
-│       │
-│       └── other-members/
+├── trailers/
+│   └── movie-trailers.mp4
 │
-└── trailers/
-    └── movie-trailers.mp4
+└── docs/
+    ├── Prototype_and_Feedback_Report.pdf
+    │
+    ├── prototype-photos/
+    │   ├── 26i-3226_horizontal.jpg
+    │   ├── 26i-3226_vertical.jpg
+    │   └── other-members' photos
+    │
+    ├── feedback-photos/
+    │   ├── 26i-3226_session1.jpg
+    │   ├── 26i-3226_session2.jpg
+    │   └── other-members' photos
+    │
+    └── ai-logs/
+        ├── 26i-3226/
+        │   ├── session-01.md
+        │   ├── session-02.md
+        │   └── session-03.md
+        │
+        └── other-members' roll numbers/
 ```
-
----
-
-## 👥 Team Members & Contributions
-
-The project is divided among six team members. Each member is responsible for developing specific pages of the website.
-
-| Member | Name | Assigned Pages |
-|:---:|---|---|
-| 1 | **Mubeen Ahmed** | Home, Movies, Movie Details |
-| 2 | **Mahrukh Raza** | Showtimes, Seat Selection, Checkout |
-| 3 | **Ayesha Noor** | Booking Confirmation, My Bookings, Login |
-| 4 | **Anas Shahid** | User Profile, Offers, Cinemas |
-| 5 | **Hasnain Usman** | Cinema Details, Food & Snacks, Reviews |
-| 6 | **Sarfaraz Ahmed** | Help & Contact, Coming Soon, About Us |
 
 ---
 
 ## 📂 Directory Guide
 
-| Directory | Purpose |
+| Directory / File | Purpose |
 |---|---|
-| `pages/` | Contains individual HTML pages of the website. |
-| `css/` | Contains stylesheets for the website and its pages. |
+| `index.html` | Main homepage of the website. |
+| `pages/` | Contains individual HTML pages. |
+| `css/` | Contains stylesheets for the website. |
 | `js/` | Contains JavaScript files for interactive functionality. |
-| `images/` | Stores the logo, movie posters, and other website images. |
-| `docs/` | Stores project documentation, prototype photographs, feedback evidence, and AI usage logs. |
-| `trailers/` | Stores movie trailer media used in the website. |
+| `images/` | Stores the website logo, movie posters, and other images. |
+| `trailers/` | Stores movie trailer media. |
+| `docs/` | Contains project documentation and submission evidence. |
+| `README.md` | Provides information about the project, features, and team contributions. |
 
 ### Documentation (`docs/`)
 
-The `docs/` directory maintains the supporting documentation and evidence of the project, including:
+The documentation folder contains the following:
 
-- **Prototype and Feedback Report:** Documents prototype development and collected feedback.
-- **Prototype Photos:** Contains horizontal and vertical photographs of individual members' prototypes.
-- **Feedback Photos:** Stores photographs from feedback sessions.
-- **AI Logs:** Maintains individual AI interaction records in Markdown format.
+- **Prototype and Feedback Report:** Complete report documenting the design process, user feedback, analysis, and improvements.
+- **Prototype Photos:** Photographs of every member with their horizontal and vertical paper prototypes.
+- **Feedback Photos:** Photographs documenting individual user feedback sessions.
+- **AI Logs:** Original Antigravity CLI session logs maintained separately for every member.
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these steps to run Theatron locally.
+Follow these steps to run Theatron on your local machine.
 
 ### 1. Clone the Repository
 
@@ -164,10 +216,10 @@ git clone https://github.com/mubeenahmedprgrammer/theatron.git
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd SE-E_Group04_Theatron
+cd theatron
 ```
 
-### 3. Open in Visual Studio Code
+### 3. Open the Project in Visual Studio Code
 
 ```bash
 code .
@@ -175,7 +227,15 @@ code .
 
 ### 4. Run the Website
 
-Open `index.html` using the Live Server extension in Visual Studio Code or open it directly in your browser.
+Open `index.html` using the Live Server extension in Visual Studio Code, or open the file directly in your web browser.
+
+---
+
+## 🔗 Project Links
+
+- **GitHub Repository:** https://github.com/mubeenahmedprgrammer/theatron
+- **Live Website:** [Add your deployed website URL]
+- **Google Feedback Form:** [Add your Google Form URL]
 
 ---
 
@@ -183,18 +243,19 @@ Open `index.html` using the Live Server extension in Visual Studio Code or open 
 
 Theatron is developed collaboratively using Git and GitHub.
 
-Our collaboration workflow includes:
+Our development workflow includes:
 
-- Each member develops their assigned pages.
+- Each member works on their individually assigned pages.
+- Every member maintains a separate Git branch named after their roll number.
 - All members follow the shared project directory structure.
-- Common CSS, JavaScript, and image resources are organized in centralized directories.
-- Git is used to track changes and manage source code.
-- GitHub Pull Requests are used to review and integrate contributions into the main branch.
+- Git commits are used to track development progress.
+- Pull Requests are created for reviewing and integrating contributions.
+- Changes are reviewed and merged into the main branch.
 - All integrated pages are maintained within one unified website.
 
 ---
 
-## 🎯 Project Objectives
+## 🎓 Project Objectives
 
 The main objectives of Theatron are:
 
