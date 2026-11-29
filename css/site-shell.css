@@ -1,0 +1,374 @@
+.theatron-shell-header,
+.theatron-shell-header *,
+.theatron-shell-footer,
+.theatron-shell-footer * {
+  box-sizing: border-box;
+}
+
+.theatron-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  color: #f5efe6;
+  background: rgba(11, 7, 8, 0.94);
+  border-bottom: 1px solid rgba(228, 184, 114, 0.22);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.theatron-shell-nav {
+  position: relative;
+  width: min(1240px, 92vw);
+  min-height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theatron-shell-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  color: #f5efe6;
+  text-decoration: none;
+}
+
+.theatron-shell-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4b872;
+  border-radius: 8px;
+  color: #e4b872;
+  background: radial-gradient(circle at 50% 30%, #2f1217 0%, #12090b 80%);
+  box-shadow: inset 0 0 10px rgba(228, 184, 114, 0.2);
+  font: 700 1.55rem "Cinzel", Georgia, serif;
+}
+
+.theatron-shell-wordmark {
+  display: flex;
+  flex-direction: column;
+  font-family: "Cinzel", Georgia, serif;
+  line-height: 1.1;
+}
+
+.theatron-shell-wordmark strong {
+  color: #f5efe6;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+.theatron-shell-wordmark small {
+  margin-top: 3px;
+  color: #e4b872;
+  font: 600 0.52rem "Plus Jakarta Sans", sans-serif;
+  letter-spacing: 0.2em;
+}
+
+.theatron-shell-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.theatron-shell-menu-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  order: 2;
+  border: 1px solid rgba(228, 184, 114, 0.45);
+  border-radius: 6px;
+  background: #140c0e;
+  cursor: pointer;
+}
+
+.theatron-shell-menu-button span {
+  width: 18px;
+  height: 2px;
+  display: block;
+  border-radius: 1px;
+  background: #e4b872;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.theatron-shell-toggle:checked + .theatron-shell-menu-button span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.theatron-shell-toggle:checked + .theatron-shell-menu-button span:nth-child(2) {
+  opacity: 0;
+}
+
+.theatron-shell-toggle:checked + .theatron-shell-menu-button span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.theatron-shell-toggle:focus-visible + .theatron-shell-menu-button {
+  outline: 2px solid #e4b872;
+  outline-offset: 3px;
+}
+
+.theatron-shell-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 110;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(228, 184, 114, 0.45);
+  border-radius: 0 0 8px 8px;
+  background: rgba(18, 10, 13, 0.98);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+}
+
+.theatron-shell-toggle:checked ~ .theatron-shell-links {
+  display: flex;
+}
+
+.theatron-shell-links a {
+  padding: 0.7rem 0.8rem;
+  border-radius: 4px;
+  color: #dfd5ce;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.theatron-shell-links a:hover,
+.theatron-shell-links a[aria-current="page"] {
+  color: #e4b872;
+  background: rgba(228, 184, 114, 0.12);
+}
+
+.theatron-shell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  order: 3;
+}
+
+.theatron-shell-action {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.65rem;
+  border: 1px solid rgba(228, 184, 114, 0.3);
+  border-radius: 999px;
+  color: #f5efe6;
+  background: #140c0e;
+  font-size: 0.72rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.theatron-shell-action:hover {
+  border-color: #e4b872;
+  color: #e4b872;
+}
+
+.theatron-shell-action-count {
+  width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #170e10;
+  background: #e4b872;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.theatron-shell-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(228, 184, 114, 0.25);
+  color: #f5efe6;
+  background: #080506;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.theatron-shell-footer-inner {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  padding: 2.8rem 0 1.75rem;
+}
+
+.theatron-shell-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.theatron-shell-footer-brand {
+  grid-column: 1 / -1;
+}
+
+.theatron-shell-footer-brand p {
+  max-width: 350px;
+  margin: 0.9rem 0 1rem;
+  color: #9c918a;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.theatron-shell-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.theatron-shell-footer-badges span {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(228, 184, 114, 0.35);
+  border-radius: 4px;
+  color: #e4b872;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.theatron-shell-footer-col h2 {
+  margin: 0 0 0.8rem;
+  color: #ded3ca;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.theatron-shell-footer-col a {
+  width: fit-content;
+  display: block;
+  margin: 0.55rem 0;
+  color: #9d918a;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.theatron-shell-footer-col a:hover,
+.theatron-shell-footer-col a:focus-visible {
+  color: #e4b872;
+}
+
+.theatron-shell-legal {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #8d817a;
+  font-size: 0.65rem;
+}
+
+.theatron-shell-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+}
+
+.theatron-shell-legal a {
+  color: #a99a90;
+  text-decoration: none;
+}
+
+.theatron-shell-legal a:hover {
+  color: #e4b872;
+}
+
+@media (min-width: 760px) {
+  .theatron-shell-nav {
+    min-height: 76px;
+  }
+
+  .theatron-shell-toggle,
+  .theatron-shell-menu-button {
+    display: none;
+  }
+
+  .theatron-shell-links {
+    position: static;
+    z-index: auto;
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .theatron-shell-links a {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  .theatron-shell-action {
+    padding: 0 0.8rem;
+    font-size: 0.76rem;
+  }
+
+  .theatron-shell-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .theatron-shell-footer-brand {
+    grid-column: auto;
+  }
+
+  .theatron-shell-legal {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1100px) {
+  .theatron-shell-footer-grid {
+    grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .theatron-shell-nav {
+    width: 94vw;
+    gap: 0.45rem;
+  }
+
+  .theatron-shell-wordmark strong {
+    font-size: 0.82rem;
+  }
+
+  .theatron-shell-wordmark small {
+    font-size: 0.45rem;
+  }
+
+  .theatron-shell-action {
+    min-height: 34px;
+    padding: 0 0.5rem;
+    font-size: 0.66rem;
+  }
+}
