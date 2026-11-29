@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../" />
+  <title>THEATRON | Food, Movie Pairings & In-Seat Payment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mem5.css">
+  <script src="js/site-shell.js" defer></script>
+  <style>
+    .subpage-tab-btn {
+      background: #160508;
+      border: 1px solid var(--border-burgundy);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .subpage-tab-btn:hover { color: #fff; border-color: var(--gold-primary); }
+    .subpage-tab-btn.active {
+      background: linear-gradient(135deg, #6e1222, #3b0811);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      box-shadow: 0 6px 22px rgba(158, 27, 50, 0.48);
+    }
+    .pay-method-btn {
+      background: #140407;
+      border: 1px solid var(--border-burgundy);
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+    }
+    .pay-method-btn.active {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientDustCanvas"></canvas>
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+  <div class="top-utility">
+    <div>
+      <span>IN-SEAT BUTLER DINING &amp; GOURMET CONCESSIONS</span>
+      <span class="mx-2">|</span>
+      <span><i class="gold-dot"></i>ISLAMABAD FLAGSHIP • FOOD &amp; SNACKS</span>
+    </div>
+    <div>
+      <span>SILENT DELIVERY TO YOUR RECLINER</span>
+      <span class="mx-2">|</span>
+      <span>Alexander</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="pages/cinema-detail.html" class="brand">
+      <div class="brand-icon">T</div>
+      <div class="brand-text">
+        <h1>THEATRON</h1>
+        <span>CINEMA LOUNGES</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="pages/cinema-detail.html" class="nav-link">Cinema Details</a></li>
+      <li><a href="pages/food-snacks.html" class="nav-link active">Food &amp; Snacks</a></li>
+      <li><a href="pages/reviews.html" class="nav-link">Reviews</a></li>
+    </ul>
+
+    <div>
+      <button class="tray-btn" onclick="toggleTrayDrawer()">
+        <span>🍿 Lounge Tray</span>
+        <span class="badge-count" id="trayCount">2</span>
+      </button>
+    </div>
+  </nav>
+
+  <main style="position: relative; z-index: 2;">
+    <!-- HERO WITH LOCAL food-clip.mp4 -->
+    <section class="hero-section">
+      <span class="pill-tag">ARTISANAL CONCESSIONS • MOVIE-PAIRED DINING</span>
+      <h2 class="hero-title">
+        CURATED FOR THE DARK.
+        <span>DELIVERED TO YOUR SEAT.</span>
+      </h2>
+      <p class="hero-subtitle">
+        Select your movie to unlock chef-matched gourmet pairings, explore signature combos, vote in our live Snack Battle Arena, and complete your seat delivery payment below.
+      </p>
+
+      <div class="lcd-master-frame">
+        <div class="video-slot-box h-64 md:h-80">
+          <video class="w-full h-full object-cover" autoplay loop muted playsinline disablepictureinpicture poster="images/combo-royal-feast.jpg">
+            <source src="images/food-clip.mp4" type="video/mp4">
+          </video>
+          <div class="absolute inset-0 flex flex-col justify-end p-6 text-left" style="background: linear-gradient(to top, rgba(13,4,6,0.92), transparent 65%);">
+            <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--gold-primary);">LIVE KITCHEN &amp; LOUNGE SHOWCASE</span>
+            <h3 style="font-family: var(--font-display); font-size: 22px; color: #fff;">TRUFFLE POPCORN, WAGYU SMASH &amp; HERITAGE PLATTERS</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGES INSIDE PAGE: SUB-PAGE NAVIGATION BAR -->
+    <section id="foodSubpageAnchor" class="max-w-6xl mx-auto px-4 pb-16 space-y-8">
+      <div class="p-4 rounded-2xl flex flex-wrap justify-between items-center gap-3" style="background: #140407; border: 1.5px solid var(--border-gold);">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-food-menu" class="subpage-tab-btn active" onclick="switchSubPage('food-subpages', 'food-sub-menu', this)">🍿 01. Movie-Paired Menu (21 Items)</button>
+          <button id="tab-food-combos" class="subpage-tab-btn" onclick="switchSubPage('food-subpages', 'food-sub-combos', this)">🔥 02. Signature Combos</button>
+          <button id="tab-food-battle" class="subpage-tab-btn" onclick="switchSubPage('food-subpages', 'food-sub-battle', this)">⚔️ 03. Snack Battle Arena</button>
+          <button id="tab-food-checkout" class="subpage-tab-btn" onclick="switchSubPage('food-subpages', 'food-sub-checkout', this)">💳 04. Order &amp; Payment Checkout</button>
+        </div>
+        <span class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--gold-light);">Pages Inside Food Lounge ↓</span>
+      </div>
+
+      <!-- SUB-PAGE 1: MOVIE-PAIRED MENU -->
+      <div id="food-sub-menu" data-subpage-group="food-subpages" class="space-y-6">
+        <!-- Select Food According to Movie Bar -->
+        <div class="rounded-2xl p-5 md:p-6 space-y-4" style="background: linear-gradient(145deg, #21070c, #100305); border: 1.5px solid var(--border-gold);">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5">
+              <label class="text-[11px] uppercase tracking-wider font-bold block mb-1.5" style="color: var(--gold-primary);">🎬 Select Food According to Movie</label>
+              <select id="movieFoodSelector" onchange="setMovieForFood(this.value)" class="seat-select w-full font-semibold">
+                <option value="All">All Movies — Show Full 21-Item Menu</option>
+              </select>
+            </div>
+            <div class="md:col-span-7" id="moviePairingBanner"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
+            <div class="flex flex-wrap gap-2" id="foodCategoryTabs">
+              <button class="filter-btn active" onclick="setFoodCategory('All', this)">All Categories</button>
+              <button class="filter-btn" onclick="setFoodCategory('Popcorn', this)">🍿 Popcorn</button>
+              <button class="filter-btn" onclick="setFoodCategory('Gourmet Snacks', this)">🍔 Gourmet Snacks</button>
+              <button class="filter-btn" onclick="setFoodCategory('Drinks', this)">🥂 Drinks</button>
+              <button class="filter-btn" onclick="setFoodCategory('Heritage Pakistani', this)">🍛 Heritage Pakistani</button>
+            </div>
+            <input id="foodSearchInput" oninput="filterFoodMenu()" type="text" placeholder="Search truffle, wagyu, samosa..." class="seat-select w-full sm:w-64">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="foodGrid"></div>
+      </div>
+
+      <!-- SUB-PAGE 2: CURATED COMBOS -->
+      <div id="food-sub-combos" data-subpage-group="food-subpages" style="display: none;">
+        <div class="combo-marquee">
+          <div class="mb-6">
+            <span class="text-xs uppercase tracking-widest font-bold" style="color: var(--gold-primary);">BUNDLED FOR PREMIERE NIGHTS</span>
+            <h3 style="font-family: var(--font-display); font-size: 26px; color: #fff;">SIGNATURE LOUNGE COMBOS</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="combosGrid"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PAGE 3: SNACK BATTLE ARENA -->
+      <div id="food-sub-battle" data-subpage-group="food-subpages" style="display: none;">
+        <div class="battle-arena-box">
+          <div class="mb-6">
+            <span class="text-xs uppercase tracking-widest font-bold" style="color: var(--gold-primary);">LIVE AUDIENCE POLL • ISLAMABAD</span>
+            <h3 style="font-family: var(--font-display); font-size: 26px; color: #fff;">THEATRON SNACK BATTLE ARENA</h3>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Cast your vote for this week's top cinema snacks. Winning items get 15% off during Friday midnight premieres.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="battleArenaGrid"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PAGE 4: ORDER & PAYMENT WORKFLOW -->
+      <div id="food-sub-checkout" data-subpage-group="food-subpages" style="display: none;">
+        <div class="rounded-3xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8" style="background: linear-gradient(155deg, #1d060b 0%, #0d0204 100%); border: 1.5px solid var(--border-gold);">
+          <!-- Left: Order Summary -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 style="font-family: var(--font-display); font-size: 21px; color: var(--gold-primary);">🧾 YOUR TRAY SUMMARY</h3>
+              <span id="checkoutMovieTag" class="movie-badge-pill">General Lounge Dining</span>
+            </div>
+            <div id="checkoutOrderItems" class="space-y-2.5"></div>
+            <div class="p-4 rounded-2xl space-y-2" style="background: #120306; border: 1px solid var(--border-burgundy);">
+              <div class="flex justify-between text-xs" style="color: var(--text-muted);">
+                <span>Items Subtotal</span>
+                <span id="checkoutSubtotal">PKR 0</span>
+              </div>
+              <div class="flex justify-between text-xs" style="color: var(--text-muted);">
+                <span>Silent Butler Seat Service</span>
+                <span id="checkoutTax">PKR 150</span>
+              </div>
+              <div class="flex justify-between text-sm font-extrabold pt-2" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--gold-light);">
+                <span>Total Payable</span>
+                <span id="checkoutGrandTotal">PKR 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Seat Delivery & Payment Form -->
+          <div class="lg:col-span-7">
+            <h3 style="font-family: var(--font-display); font-size: 21px; color: #fff; margin-bottom: 12px;">💳 SEAT DELIVERY &amp; PAYMENT</h3>
+            <form onsubmit="submitFoodPaymentOrder(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] block mb-1" style="color: var(--text-muted);">Guest Name</label>
+                  <input id="payGuestName" type="text" required value="Alexander" class="seat-select w-full">
+                </div>
+                <div>
+                  <label class="text-[11px] block mb-1" style="color: var(--text-muted);">Auditorium Hall</label>
+                  <select id="payHallSelect" class="seat-select w-full">
+                    <option>Hall 01 • Dual-Laser IMAX</option>
+                    <option>Hall 02 • Royal Velvet Lounge</option>
+                    <option>Hall 03 • Dolby Atmos VIP</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] block mb-1" style="color: var(--text-muted);">Row &amp; Seat Number</label>
+                  <input id="paySeatInput" type="text" required value="Row E • Seat 12" class="seat-select w-full">
+                </div>
+                <div>
+                  <label class="text-[11px] block mb-1" style="color: var(--text-muted);">Delivery Timing</label>
+                  <select id="payDeliveryTime" class="seat-select w-full">
+                    <option>Before Opening Trailers</option>
+                    <option selected>15 Minutes Into Movie</option>
+                    <option>At Intermission</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] block mb-1.5" style="color: var(--gold-primary);">Select Payment Method</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" class="pay-method-btn active" onclick="selectPaymentMethod('Credit / Debit Card', this)">💳 Card</button>
+                  <button type="button" class="pay-method-btn" onclick="selectPaymentMethod('JazzCash', this)">📱 JazzCash</button>
+                  <button type="button" class="pay-method-btn" onclick="selectPaymentMethod('EasyPaisa', this)">📲 EasyPaisa</button>
+                  <button type="button" class="pay-method-btn" onclick="selectPaymentMethod('Pay at Seat (Butler POS)', this)">🛎️ Butler POS</button>
+                </div>
+              </div>
+
+              <div id="cardPaymentFields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" placeholder="Card Number (4242 •••• 4242)" class="seat-select sm:col-span-2">
+                <input type="text" placeholder="MM/YY • CVV" class="seat-select">
+              </div>
+
+              <div id="walletPaymentFields" style="display: none;">
+                <input type="text" placeholder="Mobile Wallet Number (03XX-XXXXXXX)" class="seat-select w-full">
+              </div>
+
+              <div id="cashPaymentNote" style="display: none;" class="p-3 rounded-xl text-xs" style="background: #120306; color: var(--gold-light);">
+                Our butler will bring a wireless tap-to-pay terminal or accept cash silently at your seat upon delivery.
+              </div>
+
+              <button type="submit" class="gold-cta-btn w-full">Complete Payment &amp; Dispatch Order →</button>
+            </form>
+
+            <div id="paymentReceiptBox" class="mt-4" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOUNGE TRAY DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleTrayDrawer()"></div>
+  <aside class="slide-drawer" id="trayDrawer">
+    <div class="flex justify-between items-center pb-4 mb-4" style="border-bottom: 1px solid var(--border-burgundy);">
+      <div>
+        <h3 style="font-family: var(--font-display); font-size: 19px; color: var(--gold-primary);">🍿 LOUNGE TRAY</h3>
+        <span class="text-[11px]" style="color: var(--text-muted);">Silent In-Seat Butler Delivery</span>
+      </div>
+      <button onclick="toggleTrayDrawer()" class="px-2.5 py-1 rounded text-xs font-bold" style="background: #25080e; color: #fff;">✕</button>
+    </div>
+
+    <div id="trayItemsContainer" class="flex-1 space-y-2.5 overflow-y-auto pr-1"></div>
+
+    <div class="pt-4 mt-4" style="border-top: 1px solid var(--border-burgundy);">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-xs uppercase tracking-wider" style="color: var(--text-muted);">Subtotal</span>
+        <strong id="traySubtotal" style="font-family: var(--font-display); font-size: 18px; color: var(--gold-primary);">PKR 0</strong>
+      </div>
+      <button onclick="proceedToPaymentFromDrawer()" class="gold-cta-btn w-full">Proceed to Order &amp; Payment →</button>
+    </div>
+  </aside>
+
+  <div class="toast-banner" id="toastBanner"></div>
+  <script src="js/memb5script.js"></script>
+</body>
+</html>
