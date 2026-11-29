@@ -129,11 +129,23 @@
   </footer>
 
   <div class="detail-trailer-modal" id="detail-trailer-modal" aria-hidden="true">
-    <div class="detail-trailer-dialog" role="dialog" aria-modal="true" aria-label="Official movie trailer">
-      <button class="detail-trailer-close" id="detail-trailer-close" type="button" aria-label="Close trailer">×</button>
-      <video id="detail-trailer-video" controls playsinline preload="metadata">
+    <div class="cinematic-trailer-player" role="dialog" aria-modal="true" aria-label="Official movie trailer">
+      <video id="detail-trailer-video" playsinline preload="metadata">
         <source id="detail-trailer-source" src="../trailers/doomsday.mp4" type="video/mp4">
       </video>
+      <div class="cinematic-trailer-shade"></div>
+      <div class="cinematic-trailer-heading">
+        <span>THEATRON FEATURE PRESENTATION</span>
+        <strong id="cinematic-trailer-title">Official Trailer</strong>
+      </div>
+      <button class="detail-trailer-close" id="detail-trailer-close" type="button" aria-label="Close trailer">×</button>
+      <div class="cinematic-trailer-controls">
+        <button id="cinematic-trailer-play" type="button" aria-label="Pause trailer">Ⅱ</button>
+        <button id="cinematic-trailer-volume" type="button" aria-label="Mute trailer">🔊</button>
+        <input id="cinematic-trailer-progress" type="range" min="0" max="1000" value="0" aria-label="Trailer timeline">
+        <span id="cinematic-trailer-time">0:00 / 0:00</span>
+        <button id="cinematic-trailer-fullscreen" type="button" aria-label="Enter fullscreen">⛶</button>
+      </div>
     </div>
   </div>
 

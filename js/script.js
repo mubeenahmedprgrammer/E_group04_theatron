@@ -568,28 +568,96 @@ function initializeMovieDetailPage() {
   const trailerModal = document.querySelector('#detail-trailer-modal');
   const trailerVideo = document.querySelector('#detail-trailer-video');
   const trailerSource = document.querySelector('#detail-trailer-source');
+  const trailerPlayer = trailerModal?.querySelector('.cinematic-trailer-player');
+  const playButton = document.querySelector('#cinematic-trailer-play');
+  const volumeButton = document.querySelector('#cinematic-trailer-volume');
+  const progressInput = document.querySelector('#cinematic-trailer-progress');
+  const timeLabel = document.querySelector('#cinematic-trailer-time');
+  const fullscreenButton = document.querySelector('#cinematic-trailer-fullscreen');
+  let previousScrollPosition = 0;
+
+  const formatTime = seconds => {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+  };
+
+  const syncControls = () => {
+    if (playButton) {
+      playButton.textContent = trailerVideo.paused ? '▶' : 'Ⅱ';
+      playButton.setAttribute('aria-label', trailerVideo.paused ? 'Play trailer' : 'Pause trailer');
+    }
+    if (volumeButton) {
+      volumeButton.textContent = trailerVideo.muted ? '🔇' : '🔊';
+      volumeButton.setAttribute('aria-label', trailerVideo.muted ? 'Unmute trailer' : 'Mute trailer');
+    }
+  };
+
   const closeTrailer = () => {
+    if (!trailerModal?.classList.contains('open')) return;
     trailerVideo.pause();
+    trailerVideo.currentTime = 0;
     trailerModal.classList.remove('open');
     trailerModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cinematic-trailer-open');
+    window.scrollTo({ top: previousScrollPosition, behavior: 'instant' });
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
+
   trailerSource.src = resolveSiteAsset(movie.trailerVideo || 'trailers/doomsday.mp4');
+  document.querySelector('#cinematic-trailer-title').textContent = movie.title;
   trailerVideo.load();
+
   document.querySelector('#detail-trailer-open').addEventListener('click', () => {
+    previousScrollPosition = window.scrollY;
     trailerModal.classList.add('open');
     trailerModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('cinematic-trailer-open');
+    trailerVideo.currentTime = 0;
+    trailerVideo.muted = false;
+    syncControls();
     trailerVideo.play().catch(error => {
       if (error.name === 'AbortError') return;
       console.error('Unable to play the movie trailer.', error);
       showToast('Trailer playback is unavailable');
     });
   });
+
   document.querySelector('#detail-trailer-close').addEventListener('click', closeTrailer);
   trailerModal.addEventListener('click', event => {
     if (event.target === trailerModal) closeTrailer();
   });
+
+  playButton?.addEventListener('click', () => {
+    if (trailerVideo.paused) trailerVideo.play().catch(() => {});
+    else trailerVideo.pause();
+  });
+  volumeButton?.addEventListener('click', () => {
+    trailerVideo.muted = !trailerVideo.muted;
+    syncControls();
+  });
+  progressInput?.addEventListener('input', () => {
+    if (Number.isFinite(trailerVideo.duration)) {
+      trailerVideo.currentTime = (Number(progressInput.value) / 1000) * trailerVideo.duration;
+    }
+  });
+  fullscreenButton?.addEventListener('click', () => {
+    if (!document.fullscreenElement) trailerPlayer?.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+  trailerVideo.addEventListener('play', syncControls);
+  trailerVideo.addEventListener('pause', syncControls);
+  trailerVideo.addEventListener('volumechange', syncControls);
+  trailerVideo.addEventListener('timeupdate', () => {
+    if (progressInput && Number.isFinite(trailerVideo.duration)) {
+      progressInput.value = String(Math.round((trailerVideo.currentTime / trailerVideo.duration) * 1000));
+    }
+    if (timeLabel) timeLabel.textContent = `${formatTime(trailerVideo.currentTime)} / ${formatTime(trailerVideo.duration)}`;
+  });
+  trailerVideo.addEventListener('ended', closeTrailer);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeTrailer();
+    if (event.key === 'Escape' && trailerModal.classList.contains('open')) closeTrailer();
   });
 }
 
