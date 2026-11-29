@@ -157,9 +157,6 @@
           ${makeLink(`${pagePrefix}reviews.html`, 'Reviews')}
           ${makeLink(`${pagePrefix}aboutus.html`, 'About us')}
           ${makeLink(`${pagePrefix}helpandcontact.html`, 'Help & contact')}
-          ${makeLink(`${adminPrefix}dashboard.html`, 'Staff dashboard')}
-          ${makeLink(`${adminPrefix}movies.html`, 'Manage movies')}
-          ${makeLink(`${adminPrefix}showtimes.html`, 'Manage showtimes')}
         </div>
       </div>
       <div class="theatron-shell-legal">
