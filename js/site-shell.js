@@ -1,4 +1,5 @@
 (() => {
+  const startShell = () => {
   const pageName = window.location.pathname.split('/').pop() || 'index.html';
   const inPages = window.location.pathname.includes('/pages/');
   const inMemberFolder = window.location.pathname.includes('/26i-3113/');
@@ -167,4 +168,12 @@
       </div>
     </div>`;
   document.body.append(footer);
+  document.body.classList.add('theatron-shell-ready');
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startShell);
+  } else {
+    startShell();
+  }
 })();

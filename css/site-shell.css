@@ -1,3 +1,15 @@
+body:not(.theatron-shell-ready) > nav:not(.booking-progress):not(.sidebar-nav),
+body:not(.theatron-shell-ready) > header:not(.theatron-shell-header),
+body:not(.theatron-shell-ready) > footer:not(.theatron-shell-footer),
+body:not(.theatron-shell-ready) > .utility-bar,
+body:not(.theatron-shell-ready) > .top-utility,
+body:not(.theatron-shell-ready) > .mobile-drawer,
+body:not(.theatron-shell-ready) > .mobile-drawer-overlay,
+body:not(.theatron-shell-ready) > .theatron-shell-header,
+body:not(.theatron-shell-ready) > .theatron-shell-footer {
+  visibility: hidden !important;
+}
+
 .theatron-shell-header,
 .theatron-shell-header *,
 .theatron-shell-footer,
