@@ -4,8 +4,9 @@
 Theme #14: Cinema Ticket Booking
 
 ## Links
-- Live Website: [Add deployed website URL]
-- Google Form: [Add Google Forms URL]
+- Live Website:  https://mubeenahmedprgrammer.github.io/E_group04_theatron/
+- Google Form: https://docs.google.com/forms/d/e/1FAIpQLSfAhsC8bQsviAJK0yuF_ZWPgFradJibn5uh1JsXikKcusPtOg/viewform?usp=sharing&ouid=117266839018852344700
+
 
 ## Feature Table
 
