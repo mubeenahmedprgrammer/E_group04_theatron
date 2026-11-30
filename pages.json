@@ -1,0 +1,41 @@
+﻿{
+  "project": {
+    "name": "THEATRON",
+    "section": "SE-E",
+    "group": "04",
+    "author": "Ayesha Noor (26i-3216)",
+    "theme": "Cinema ticket booking (Theme #14)",
+    "repository": "https://github.com/mubeenahmedprgrammer/E_group04_theatron",
+    "liveUrl": "https://mubeenahmedprgrammer.github.io/E_group04_theatron/"
+  },
+  "sharedAssets": [
+    "theatron-shared.css",
+    "theatron-shared.js"
+  ],
+  "pages": [
+    {
+      "id": 1,
+      "title": "Booking Confirmation",
+      "file": "booking-confirmation.html",
+      "styles": "booking-confirmation.css",
+      "script": "booking-confirmation.js",
+      "description": "Displays cinema ticket booking confirmation details and summary."
+    },
+    {
+      "id": 2,
+      "title": "Login / Sign Up",
+      "file": "login.html",
+      "styles": "login.css",
+      "script": "login.js",
+      "description": "User authentication page for signing in or creating a THEATRON account."
+    },
+    {
+      "id": 3,
+      "title": "My Bookings",
+      "file": "my-bookings.html",
+      "styles": "my-bookings.css",
+      "script": "my-bookings.js",
+      "description": "Lists the user's booked cinema tickets and reservation history."
+    }
+  ]
+}
