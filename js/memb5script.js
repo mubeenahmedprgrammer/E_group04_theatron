@@ -159,7 +159,7 @@ const FOOD_MENU = [
     tag: 'Classic',
     movieMatch: ['Shadow Strike: Vengeance', 'Midnight Duet in Lahore', 'Letters to Margalla'],
     desc: 'Freshly popped golden kernels drizzled with clarified cultured butter and flaky sea salt.',
-    img: 'images/popcorn-battle.jpg'
+    img: 'images/ClassicPopcorn.png'
   },
 
   // GOURMET SNACKS & BURGERS
